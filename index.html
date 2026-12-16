@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="hsl(35, 60%, 96%)">
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
 
   <title>Frontend Mentor | Hotel booking confirmation page</title>
+
+  <link rel="preload" href="./assets/fonts/dm-sans/DMSans-VariableFont_opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Sidebar -->
   <aside class="sidebar">
@@ -27,7 +32,7 @@
     <div class="sidebar__menu" id="sidebar-menu">
       <!-- Guest navigation -->
       <nav class="guest-nav" aria-label="Guest">
-        <ul class="guest-nav__list">
+        <ul class="guest-nav__list" role="list">
           <li>
             <a class="guest-nav__link" href="#" aria-current="page">
               <img src="./assets/images/icon-bed.svg" alt="" width="20" height="20">
@@ -78,7 +83,7 @@
   </aside>
 
   <!-- Main content -->
-  <main class="main">
+  <main class="main" id="main" tabindex="-1">
     <header class="page-header">
       <div>
         <p class="eyebrow">Booking · Confirmed</p>
@@ -165,7 +170,7 @@
           Margaux.
         </h2>
         <p class="host-note__text">
-          We're so glad you're coming. The shutters will be open, the lemonade cold, and the cat - Poivre - pretending not to notice you.
+          We’re so glad you’re coming. The shutters will be open, the lemonade cold, and the cat – Poivre – pretending not to notice you.
         </p>
         <dl class="host-note__room">
           <dt>Room</dt>
@@ -193,7 +198,7 @@
         <h2 class="info-card__title" id="arrival-title">Check-in from 15:00</h2>
         <p class="info-card__subtitle"><time datetime="2026-04-25">Sat, 25 April</time></p>
         <p class="info-card__text">
-          Ring the brass bell by the blue door. If we're at the market, the key is in the terracotta pot by the olive tree.
+          Ring the brass bell by the blue door. If we’re at the market, the key is in the terracotta pot by the olive tree.
         </p>
       </article>
 
@@ -209,12 +214,12 @@
         <dl class="wifi">
           <div class="wifi__row">
             <dt>Network</dt>
-            <dd>Le Soleil · Guest</dd>
+            <dd translate="no">Le Soleil · Guest</dd>
           </div>
           <div class="wifi__row">
             <dt>Password</dt>
             <dd>
-              <code class="wifi__password" id="wifi-password">soleil-2026</code>
+              <code class="wifi__password" id="wifi-password" translate="no">soleil-2026</code>
               <button class="wifi__copy" type="button" aria-describedby="wifi-password">Copy</button>
             </dd>
           </div>
