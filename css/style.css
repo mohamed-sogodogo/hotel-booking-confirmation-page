@@ -128,8 +128,15 @@
 }
 
 html {
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+a,
+button {
+  touch-action: manipulation; /* no double-tap zoom delay on mobile */
+  -webkit-tap-highlight-color: transparent; /* we provide our own states */
 }
 
 body {
@@ -154,8 +161,8 @@ button {
   cursor: pointer;
 }
 
-ul[role="list"],
-nav ul {
+/* role="list" keeps list semantics in Safari/VoiceOver once bullets are removed */
+ul[role="list"] {
   list-style: none;
   padding: 0;
 }
@@ -203,6 +210,7 @@ h2 {
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.15;
+  text-wrap: balance; /* avoid a single word alone on the last line */
 }
 
 h1 {
@@ -247,6 +255,30 @@ code {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Skip link: first Tab stop, hidden until focused */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background-color: var(--neutral-900);
+  color: var(--neutral-0);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* The skip link focuses <main>; no ring needed on the whole region */
+main:focus {
+  outline: none;
 }
 
 /* One consistent keyboard focus style for every interactive element */
