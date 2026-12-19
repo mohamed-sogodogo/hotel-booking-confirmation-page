@@ -995,6 +995,13 @@ main:focus {
   text-transform: uppercase;
 }
 
+/* The button does nothing without JavaScript */
+@media (scripting: none) {
+  .wifi__copy {
+    display: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .info-card {
     padding: 1.4375rem 1.1875rem; /* 24px and 20px, border included */
