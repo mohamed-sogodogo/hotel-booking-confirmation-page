@@ -91,7 +91,7 @@
   --fs-md: 1rem;       /* 16px */
   --fs-lg: 1.5rem;     /* 24px - card titles */
   --fs-xl: 2rem;       /* 32px */
-  --fs-2xl: clamp(2.25rem, 1.5rem + 2.5vw, 2.75rem); /* page title */
+  --fs-2xl: clamp(2.25rem, 0.75rem + 7.5vw, 2.5rem); /* page title */
 
   /* Spacing scale */
   --space-1: 0.25rem;
@@ -463,7 +463,307 @@ main:focus {
 
 
 /* ==========================================================================
-   8. Attribution
+   8. Page header
+   ========================================================================== */
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.page-header .eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+}
+
+.page-header__title {
+  margin-top: var(--space-1);
+}
+
+/* Full width on small screens so the two buttons share the row */
+.page-header__actions {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.btn {
+  flex: 1 1 auto;
+  min-height: 2.375rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.btn--outline {
+  border-color: var(--neutral-400);
+  background-color: transparent;
+}
+
+.btn--dark {
+  background-color: var(--neutral-900);
+  color: var(--neutral-50);
+}
+
+@media (min-width: 48rem) {
+  .page-header__actions {
+    flex: 0 0 auto;
+  }
+}
+
+
+/* ==========================================================================
+   9. Booking cards
+   ========================================================================== */
+
+.booking-cards {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-10);
+}
+
+/* Shared by the receipt and the host note */
+.receipt,
+.host-note {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 25rem;
+  min-height: 26.25rem;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+}
+
+.receipt .eyebrow,
+.host-note .eyebrow {
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+/* Receipt */
+.receipt {
+  padding-bottom: var(--space-4);
+  background-color: var(--neutral-50);
+  box-shadow: 0 16px 32px -12px hsl(33, 22%, 20%, 0.25);
+  rotate: -2deg;
+}
+
+.receipt__header,
+.receipt__lines > div,
+.receipt__total > div,
+.receipt__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.receipt__header {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px dashed var(--neutral-400);
+}
+
+.receipt__title {
+  margin-top: var(--space-2);
+  font-size: 1.25rem;
+}
+
+.receipt__number {
+  color: var(--neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.receipt__number abbr {
+  text-decoration: none;
+}
+
+.receipt__dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-block: var(--space-5) var(--space-4);
+  border-bottom: 1px dashed var(--neutral-400);
+  text-align: center;
+}
+
+.receipt__dates dt {
+  color: var(--neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.receipt__date,
+.receipt__day {
+  display: block;
+}
+
+.receipt__date {
+  margin-block: var(--space-2) var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+}
+
+.receipt__day {
+  color: var(--neutral-700);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.receipt__lines {
+  display: grid;
+  gap: 0.4375rem;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--neutral-600);
+}
+
+.receipt__lines > div {
+  align-items: baseline;
+}
+
+/* The tax is secondary information */
+.receipt__lines > div:last-child {
+  color: var(--neutral-700);
+}
+
+.receipt__lines dd {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.receipt__total {
+  padding-top: var(--space-5);
+}
+
+.receipt__total > div {
+  align-items: center;
+}
+
+.receipt__total dt {
+  color: var(--neutral-600);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.receipt__total dd {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+}
+
+.receipt__footer {
+  align-items: center;
+  margin-top: auto;
+  color: var(--neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Host note */
+.host-note {
+  position: relative;
+  order: -1; /* shown first when the cards are stacked */
+  background: radial-gradient(100% 70% at 100% 0, var(--terracotta-400), var(--terracotta-700));
+  box-shadow: 0 16px 48px -8px hsl(15, 74%, 41%, 0.4);
+  color: var(--sun-50);
+  rotate: 2deg;
+}
+
+.host-note .eyebrow {
+  padding-top: var(--space-4);
+  border-top: 1px dashed hsl(41, 100%, 93%, 0.25);
+  color: inherit;
+}
+
+.host-note__sun {
+  position: absolute;
+  top: var(--space-10);
+  right: var(--space-6);
+}
+
+.host-note__title {
+  margin-top: 3.25rem;
+  font-size: 2.75rem;
+  font-style: italic;
+}
+
+.host-note__intro {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--sun-200);
+  font-size: var(--fs-lg); /* 24px counts as large text: 3:1 contrast is enough */
+}
+
+.host-note__text {
+  margin-block: var(--space-6);
+  margin-right: calc(var(--space-2) * -1);
+  line-height: 1.45;
+}
+
+.host-note__room {
+  margin-top: auto;
+}
+
+.host-note__room dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.host-note__room dd {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+/* Shown with the hover effect: see the feat/states branch */
+.booking-cards__hint {
+  display: none;
+}
+
+/* Side by side, slightly overlapping */
+@media (min-width: 48rem) {
+  .booking-cards {
+    grid-template-columns: repeat(2, minmax(0, 25rem));
+    justify-content: center;
+    gap: 0;
+    margin-block: 4.25rem;
+  }
+
+  .receipt {
+    rotate: -4deg;
+  }
+
+  .host-note {
+    order: 0;
+    width: calc(100% + var(--space-2));
+    margin-left: calc(var(--space-2) * -1);
+    rotate: 4deg;
+  }
+}
+
+
+/* ==========================================================================
+   10. Attribution
    ========================================================================== */
 
 .attribution {
