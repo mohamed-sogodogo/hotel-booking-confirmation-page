@@ -84,6 +84,7 @@
   --font-mono: "DM Mono", ui-monospace, monospace;
 
   /* Font sizes (rem so they follow the user's browser setting) */
+  --fs-2xs: 0.625rem;  /* 10px - smallest mono labels */
   --fs-xs: 0.6875rem;  /* 11px - mono labels */
   --fs-sm: 0.8125rem;  /* 13px */
   --fs-base: 0.875rem; /* 14px - body copy */
@@ -101,6 +102,9 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
+
+  /* Layout */
+  --sidebar-width: 16.25rem; /* 260px */
 
   /* Radii */
   --radius-sm: 0.5rem;
@@ -289,7 +293,177 @@ main:focus {
 
 
 /* ==========================================================================
-   6. Attribution
+   6. Page layout
+   ========================================================================== */
+
+.main {
+  padding: var(--space-6) var(--space-4);
+}
+
+/* Two columns once there is room for the sidebar next to the content */
+@media (min-width: 64rem) {
+  body {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .sidebar {
+    grid-row: 1 / -1;
+  }
+
+  .main {
+    padding: var(--space-8) var(--space-10);
+  }
+}
+
+
+/* ==========================================================================
+   7. Sidebar
+   ========================================================================== */
+
+.sidebar {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--neutral-400);
+}
+
+.sidebar__header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--neutral-400);
+}
+
+.sidebar__logo {
+  display: block;
+  width: fit-content;
+  border-radius: var(--radius-sm);
+}
+
+/* Hidden until the menu works: see the feat/js-menu branch */
+.sidebar__toggle {
+  display: none;
+}
+
+.sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  /* Stays in view while the main content scrolls */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding-block: var(--space-5);
+    overflow-y: auto; /* short screens: the sidebar scrolls on its own */
+    border-right: 1px solid var(--neutral-400);
+    border-bottom: 0;
+  }
+
+  .sidebar__menu {
+    flex: 1;
+  }
+
+  /* Takes all the free space, which pushes the weather card to the bottom */
+  .guest-nav {
+    margin-bottom: auto;
+  }
+}
+
+/* Guest navigation */
+.guest-nav__list {
+  display: grid;
+  gap: 2px;
+}
+
+.guest-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--neutral-700);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.guest-nav__link[aria-current="page"] {
+  background-color: var(--neutral-0);
+  box-shadow: 0 1px 2px hsl(33, 22%, 20%, 0.08);
+  color: var(--neutral-900);
+}
+
+.guest-nav__badge {
+  display: grid;
+  place-items: center;
+  min-width: 1rem;
+  height: 1rem;
+  margin-left: auto;
+  border-radius: var(--radius-pill);
+  background-color: var(--terracotta-600);
+  color: var(--neutral-0);
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xs);
+  line-height: 1;
+}
+
+/* Local weather */
+.weather {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--sun-300) url("../assets/images/icon-weather.svg") no-repeat right -14px top -28px;
+  box-shadow: 0 8px 16px -8px hsl(33, 22%, 20%, 0.2);
+  color: var(--neutral-900);
+}
+
+.weather__title {
+  color: var(--neutral-700);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.weather__temp {
+  margin-block: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+}
+
+.weather__desc {
+  color: var(--neutral-700);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Address */
+.sidebar__footer {
+  display: grid;
+  gap: 0.625rem;
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--neutral-400);
+  color: var(--neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.sidebar__footer small {
+  font-size: inherit;
+}
+
+
+/* ==========================================================================
+   8. Attribution
    ========================================================================== */
 
 .attribution {
