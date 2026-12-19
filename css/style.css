@@ -746,7 +746,7 @@ main:focus {
     grid-template-columns: repeat(2, minmax(0, 25rem));
     justify-content: center;
     gap: 0;
-    margin-block: 4.25rem;
+    margin-block: 4.25rem 4.8125rem;
   }
 
   .receipt {
@@ -763,7 +763,148 @@ main:focus {
 
 
 /* ==========================================================================
-   10. Attribution
+   10. Info cards
+   ========================================================================== */
+
+/* As many equal cards per row as fit; a card left alone fills its row */
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-6);
+}
+
+.info-card {
+  flex: 1 1 17.5rem;
+  min-width: 0;
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--neutral-400);
+  border-radius: var(--radius-lg);
+  background-color: var(--neutral-50);
+  box-shadow: 0 12px 24px -16px hsl(33, 22%, 20%, 0.25);
+}
+
+/* Each card only sets its accent; the shared rules below use it */
+.info-card--arrival {
+  --accent: var(--terracotta-600);
+}
+
+.info-card--wifi {
+  --accent: var(--blue-500);
+}
+
+.info-card--breakfast {
+  --accent: var(--rose-500);
+}
+
+.info-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--accent);
+}
+
+.info-card__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  object-fit: contain;
+}
+
+.info-card__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.info-card__number {
+  margin-left: auto;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.info-card__title {
+  margin-top: 1.75rem;
+  font-size: var(--fs-lg);
+}
+
+.info-card__subtitle {
+  margin-top: var(--space-2);
+  color: var(--neutral-600);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.info-card__text {
+  margin-top: 0.875rem;
+  color: var(--neutral-700);
+  line-height: 1.45;
+}
+
+/* Wifi details */
+.wifi {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: 0.875rem;
+}
+
+.wifi__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+  min-height: 2rem;
+  padding: var(--space-1) 0.625rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--neutral-200);
+  font-size: 0.75rem;
+}
+
+/* neutral-700: neutral-600 is just under 4.5:1 on this background */
+.wifi__row dt {
+  color: var(--neutral-700);
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.wifi__row dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wifi__password {
+  font-family: inherit;
+}
+
+.wifi__copy {
+  min-height: 1.5rem; /* 24px: minimum target size (WCAG 2.5.8) */
+  padding: 0 var(--space-2);
+  border: 1px solid var(--neutral-400);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--neutral-700);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+  .info-card {
+    padding: 1.4375rem 1.1875rem; /* 24px and 20px, border included */
+  }
+}
+
+
+/* ==========================================================================
+   11. Attribution
    ========================================================================== */
 
 .attribution {
