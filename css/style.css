@@ -347,7 +347,7 @@ main:focus {
   border-radius: var(--radius-sm);
 }
 
-/* Hidden until the menu works: see the feat/js-menu branch */
+/* Only used by the mobile menu below */
 .sidebar__toggle {
   display: none;
 }
@@ -387,6 +387,89 @@ main:focus {
   /* Takes all the free space, which pushes the weather card to the bottom */
   .guest-nav {
     margin-bottom: auto;
+  }
+}
+
+/* Mobile menu: a top bar, and the sidebar opening as a drawer.
+   Without JavaScript the menu simply stays visible at the top of the page. */
+@media (scripting: enabled) and (width < 64rem) {
+  .sidebar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .sidebar__toggle {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--neutral-400);
+    border-radius: 0.25rem;
+    background-color: transparent;
+  }
+
+  .sidebar__toggle[aria-expanded="false"] .sidebar__icon-close,
+  .sidebar__toggle[aria-expanded="true"] .sidebar__icon-open {
+    display: none;
+  }
+
+  .sidebar__menu {
+    display: none;
+  }
+
+  /* Open: the sidebar leaves the page flow and covers the left side */
+  .sidebar:has([aria-expanded="true"]) {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: min(20rem, 100%);
+    padding-inline: var(--space-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-right: 1px solid var(--neutral-400);
+    border-bottom: 0;
+    background-color: var(--neutral-100);
+    animation: drawer-in 0.25s ease;
+
+    .sidebar__header {
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--neutral-400);
+    }
+
+    .sidebar__menu {
+      display: flex;
+      flex: 1;
+    }
+
+    .guest-nav {
+      margin-bottom: auto;
+    }
+  }
+
+  body:has(.sidebar__toggle[aria-expanded="true"]) {
+    padding-top: 4.6875rem; /* height of the top bar, so the page does not jump */
+    overflow: hidden;
+  }
+
+  /* Dimmed page behind the drawer */
+  body:has(.sidebar__toggle[aria-expanded="true"])::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background-color: hsl(33, 15%, 15%, 0.5);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    translate: -100%;
   }
 }
 
@@ -938,6 +1021,7 @@ main:focus {
    12. Hover states
    ========================================================================== */
 
+.sidebar__toggle,
 .guest-nav__link,
 .btn,
 .wifi__copy,
@@ -956,6 +1040,7 @@ main:focus {
     background-color: var(--neutral-0);
   }
 
+  .sidebar__toggle:hover,
   .btn--outline:hover {
     background-color: var(--neutral-200);
   }
