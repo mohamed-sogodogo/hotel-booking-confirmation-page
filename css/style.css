@@ -105,6 +105,7 @@
 
   /* Layout */
   --sidebar-width: 16.25rem; /* 260px */
+  --content-width: 75rem;    /* 1200px */
 
   /* Radii */
   --radius-sm: 0.5rem;
@@ -300,6 +301,13 @@ main:focus {
   padding: var(--space-6) var(--space-4);
 }
 
+/* Tablet: wider margins so the tilted cards stay clear of the edges */
+@media (min-width: 48rem) {
+  .main {
+    padding-inline: var(--space-8);
+  }
+}
+
 /* Two columns once there is room for the sidebar next to the content */
 @media (min-width: 64rem) {
   body {
@@ -312,8 +320,9 @@ main:focus {
     grid-row: 1 / -1;
   }
 
+  /* On very wide screens the margins grow instead of the content */
   .main {
-    padding: var(--space-8) var(--space-10);
+    padding: var(--space-8) max(var(--space-10), (100% - var(--content-width)) / 2);
   }
 }
 
@@ -350,6 +359,13 @@ main:focus {
   padding-top: var(--space-4);
 }
 
+/* Lines up with the main content on tablets */
+@media (min-width: 48rem) {
+  .sidebar {
+    padding-inline: var(--space-8);
+  }
+}
+
 @media (min-width: 64rem) {
   /* Stays in view while the main content scrolls */
   .sidebar {
@@ -358,7 +374,7 @@ main:focus {
     display: flex;
     flex-direction: column;
     height: 100vh;
-    padding-block: var(--space-5);
+    padding: var(--space-5) var(--space-4);
     overflow-y: auto; /* short screens: the sidebar scrolls on its own */
     border-right: 1px solid var(--neutral-400);
     border-bottom: 0;
