@@ -751,7 +751,7 @@ main:focus {
   font-size: 1.25rem;
 }
 
-/* Shown with the hover effect: see the feat/states branch */
+/* Only shown where the hover effect works: see section 12 */
 .booking-cards__hint {
   display: none;
 }
@@ -931,4 +931,115 @@ main:focus {
 
 .attribution a {
   color: var(--terracotta-600);
+}
+
+
+/* ==========================================================================
+   12. Hover states
+   ========================================================================== */
+
+.guest-nav__link,
+.btn,
+.wifi__copy,
+.attribution a {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keyboard users get the same highlight as mouse users, plus the focus ring */
+.guest-nav__link:focus-visible {
+  background-color: var(--neutral-0);
+}
+
+/* Only where the pointer can really hover: a tap would leave the style stuck */
+@media (hover: hover) {
+  .guest-nav__link:hover {
+    background-color: var(--neutral-0);
+  }
+
+  .btn--outline:hover {
+    background-color: var(--neutral-200);
+  }
+
+  .btn--dark:hover {
+    background-color: var(--neutral-800);
+  }
+
+  .wifi__copy:hover {
+    background-color: var(--neutral-400);
+  }
+
+  .attribution a:hover {
+    color: var(--neutral-900);
+  }
+}
+
+/* Hover to fan: the cards spread apart and reveal a sun behind them */
+@media (hover: hover) and (min-width: 48rem) {
+  .booking-cards {
+    container-type: inline-size; /* lets the cards use cqi units */
+    margin-bottom: 3rem;
+  }
+
+  .receipt,
+  .host-note {
+    /* Spread limited by the free space, so the cards never leave the page */
+    --spread: clamp(0.5rem, (100cqi - 50rem) / 2, 5.75rem);
+
+    grid-row: 1;
+    transition: rotate 0.5s ease, translate 0.5s ease;
+  }
+
+  .receipt {
+    grid-column: 1;
+  }
+
+  .host-note {
+    grid-column: 2;
+  }
+
+  .booking-cards::before {
+    content: "";
+    grid-area: 1 / 1 / 2 / -1;
+    place-self: center;
+    z-index: -1;
+    width: 10.25rem;
+    height: 10.25rem;
+    background: url("../assets/images/illustration-sun.svg") center / contain no-repeat;
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity 0.5s ease, scale 0.5s ease;
+  }
+
+  .booking-cards:hover .receipt {
+    rotate: 5deg;
+    translate: calc(var(--spread) * -1);
+  }
+
+  .booking-cards:hover .host-note {
+    rotate: -5deg;
+    translate: var(--spread);
+  }
+
+  /* The sun only shows when the gap between the cards is wide enough */
+  @container (min-width: 55rem) {
+    .booking-cards:hover::before {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .booking-cards__hint {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: 0.9375rem;
+    color: var(--neutral-600);
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
 }
